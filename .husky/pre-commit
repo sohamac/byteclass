@@ -1,0 +1,17 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+
+npx lint-staged
+
+npm run type-check
+
+npm run test:unit -- --run
+
+npm audit --audit-level=moderate || (
+  echo "⚠️  Security vulnerabilities found. Run 'npm audit fix' or review manually."
+  exit 1
+)
+
+echo "✅ All checks passed!"
