@@ -69,6 +69,7 @@ model Video {
   userId      String
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   chunks      Chunk[]
+  progress    Progress[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -109,6 +110,7 @@ model Progress {
   userId         String
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   videoId        String
+  video          Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
   currentChunk   Int      @default(0)
   completed      Boolean  @default(false)
   score          Int      @default(0)

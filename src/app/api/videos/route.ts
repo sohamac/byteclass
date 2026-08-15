@@ -189,21 +189,27 @@ export async function GET() {
       where: { userId: session.user.id },
       orderBy: { createdAt: 'desc' },
       include: {
-        _count: { select: { chunks: true } },
+        chunks: { select: { id: true } },
+        progress: true,
       },
     });
 
     return NextResponse.json({
       success: true,
-      data: videos.map((v) => ({
-        id: v.id,
-        youtubeId: v.youtubeId,
-        title: v.title,
-        thumbnail: v.thumbnail,
-        duration: v.duration,
-        createdAt: v.createdAt,
-        chunkCount: v._count.chunks,
-      })),
+      data: videos.map((v) => {
+        const progress = v.progress?.[0];
+        return {
+          id: v.id,
+          youtubeId: v.youtubeId,
+          title: v.title,
+          thumbnail: v.thumbnail,
+          duration: v.duration,
+          createdAt: v.createdAt,
+          chunkCount: v.chunks.length,
+          completedChunks: progress?.currentChunk || 0,
+          isCompleted: progress?.completed || false,
+        };
+      }),
     });
   } catch (error) {
     console.error('[GET /api/videos]', error);
