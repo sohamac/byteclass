@@ -1,4 +1,4 @@
-import { NextAuthConfig } from 'next-auth';
+import NextAuth, { NextAuthConfig } from 'next-auth';
 import { PrismaAdapter } from '@auth/prisma-adapter';
 import Google from 'next-auth/providers/google';
 import Credentials from 'next-auth/providers/credentials';
@@ -86,7 +86,7 @@ export const authOptions: NextAuthConfig = {
     async createUser({ user }) {
       await prisma.subscription.create({
         data: {
-          userId: user.id,
+          userId: user.id as string,
           tier: 'free',
           courseCount: 0,
           monthKey: new Date().toISOString().slice(0, 7),
@@ -95,3 +95,5 @@ export const authOptions: NextAuthConfig = {
     },
   },
 };
+
+export const { handlers, auth, signIn, signOut } = NextAuth(authOptions);

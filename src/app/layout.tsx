@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { SessionProvider } from 'next-auth/react';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { auth } from '@/lib/auth'; // ← CHANGED
 import { Navbar } from '@/components/layout/Navbar';
 import './globals.css';
 
@@ -15,12 +14,8 @@ export const metadata: Metadata = {
   keywords: ['learning', 'youtube', 'education', 'micro-learning', 'ai'],
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const session = await getServerSession(authOptions);
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const session = await auth(); // ← CHANGED
 
   return (
     <html lang="en" suppressHydrationWarning>
